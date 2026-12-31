@@ -10,9 +10,9 @@
     <a href="#about-the-project"><strong>Explore the Documentation »</strong></a>
     <br />
     <br />
-    <a href="https://github.com/belarminooO/CSM_TP1/issues">Report Bug</a>
+    <a href="https://github.com/belarminooO/image-compression-fundamentals/issues">Report Bug</a>
     ·
-    <a href="https://github.com/belarminooO/CSM_TP1/issues">Request Feature</a>
+    <a href="https://github.com/belarminooO/image-compression-fundamentals/issues">Request Feature</a>
   </p>
 </div>
 
@@ -133,8 +133,8 @@ flowchart LR
 
 1. Clone the repository
    ```bash
-   git clone https://github.com/belarminooO/CSM_TP1.git
-   cd CSM_TP1
+   git clone https://github.com/belarminooO/image-compression-fundamentals.git
+   cd image-compression-fundamentals
    ```
 2. Install the packages
    ```bash
@@ -163,7 +163,7 @@ Run the cells of `Trabalho1.ipynb` in order. Some cells open an image window: pr
 
 Belarmino Sacate - [LinkedIn Profile](https://www.linkedin.com/in/belarmino-sacate-1b830037b/) - [GitHub Profile](https://github.com/belarminooO)
 
-Project Link: [https://github.com/belarminooO/CSM_TP1](https://github.com/belarminooO/CSM_TP1)
+Project Link: [https://github.com/belarminooO/image-compression-fundamentals](https://github.com/belarminooO/image-compression-fundamentals)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
