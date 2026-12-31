@@ -47,22 +47,20 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
+**Image Compression Fundamentals** answers a practical question: how much space do we save when an image is compressed, and how much quality do we lose?
+
+The notebook starts with an original TIFF image and saves it as JPEG with two quality levels. Then it compares the three files with numbers and not only with the eyes: size, compression ratio, **signal-to-noise ratio (SNR)** and **peak signal-to-noise ratio (PSNR)**. Both metrics are implemented with NumPy from their formulas. The second part explores how an image is stored, with grayscale conversion, histograms and a black and white version.
+
+The project was developed from scratch in **2025** for the *Multimedia Signal Coding (Codificação de Sinais Multimédia)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, in collaboration with **[Guilherme Graça](https://github.com/GuilhermeGraca)** and **Martim Ramos**.
+
 <div align="center">
   <img src="preview/results.png" alt="File sizes, image quality and grayscale histogram" width="800">
   <br>
   <em>File sizes, image quality and grayscale histogram</em>
 </div>
 
-This repository contains **Image Compression Fundamentals**, an academic project developed from scratch in **2025** for the *Multimedia Signal Coding (Codificação de Sinais Multimédia)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**, in collaboration with **[Guilherme Graça](https://github.com/GuilhermeGraca)** and **Martim Ramos**.
-
-The primary goal of this project is to understand how digital images are stored and how much quality is lost when they are compressed.
-
 > [!NOTE]
 > The notebook is written in Portuguese. The SNR and PSNR calculations were corrected after the course.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
 
 ### Built With
 
@@ -86,9 +84,13 @@ The primary goal of this project is to understand how digital images are stored 
 | JPEG, quality 80 | 44,124 bytes | 17.8:1 | 28.5 dB | 33.6 dB |
 | JPEG, quality 10 | 9,566 bytes | 82.2:1 | 22.4 dB | 27.5 dB |
 
-**Quality Metrics:** SNR and PSNR are implemented with NumPy.
+**Quality Metrics:** the metrics are calculated from the mean squared error (MSE) between the original image $I$ and the compressed image $K$.
 
-**Image Operations:** grayscale conversion, histogram and conversion to black and white.
+$$\mathrm{MSE} = \frac{1}{N}\sum_{i=1}^{N}(I_i-K_i)^2 \qquad \mathrm{PSNR} = 10\log_{10}\frac{255^2}{\mathrm{MSE}}$$
+
+**Image Operations:** grayscale conversion, histogram and conversion to black and white with a threshold.
+
+**Reproducible:** the input image is in the repository and the notebook shows every step and its result.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -116,6 +118,8 @@ flowchart LR
 * **Data types matter:** squaring 8-bit pixels overflows, so the values must be converted to floating point first.
 * **Compression has a cost:** quality 10 saves much more space, but loses about 6 dB.
 * **Array shape shows the format:** a colour image has three channels and a grayscale image has one.
+* **Numbers and eyes disagree:** quality 80 is almost 18 times smaller, and the difference is very hard to see.
+* **Lossy means permanent:** what JPEG removes cannot be recovered, so the original must always be kept.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
